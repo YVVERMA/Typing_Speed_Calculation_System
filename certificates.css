@@ -1,0 +1,508 @@
+/* =========================================
+   RANKS AND CERTIFICATES
+   (rank panel, result rank, messages, certificates page,
+    certificate window and print layout)
+========================================= */
+
+/* ----- Rank panel in the side bar ----- */
+
+.side-subtitle {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.rank-card {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.rank-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.rank-badge {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--border);
+    color: var(--muted);
+}
+
+.rank-badge[data-rank="beginner"] { background: #0c2557; color: #ffffff; }
+.rank-badge[data-rank="intermediate"] { background: linear-gradient(135deg, #f2f4f8, #aab3c2); color: #1f2a3a; }
+.rank-badge[data-rank="advanced"] { background: linear-gradient(135deg, #f3dc92, #b8872b); color: #10264f; }
+.rank-badge[data-rank="expert"] { background: #0a0a0c; color: #f0d98c; box-shadow: inset 0 0 0 1px #b8872b; }
+
+.rank-text strong {
+    display: block;
+    font-size: 1rem;
+}
+
+.rank-text small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.progress {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(var(--primary-rgb), 0.15);
+}
+
+.progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 0.6s ease;
+}
+
+.rank-next {
+    margin: 10px 0 14px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+/* ----- Focus level under the time bar ----- */
+
+.focus-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -14px 0 20px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.focus-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.focus-line strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ----- Rank in the result card ----- */
+
+.rank-result {
+    margin: 0 0 22px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(var(--primary-rgb), 0.05);
+}
+
+.rank-result p {
+    margin: 10px 0 0;
+    color: var(--text);
+}
+
+.rank-result .rank-note {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.rank-result .progress {
+    margin-top: 14px;
+}
+
+.rank-result button {
+    margin-top: 14px;
+}
+
+.rank-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.rank-chip[data-rank="beginner"] { background: #0c2557; }
+.rank-chip[data-rank="intermediate"] { background: #4a5f7a; }
+.rank-chip[data-rank="advanced"] { background: #9a6f1d; }
+.rank-chip[data-rank="expert"] { background: #0a0a0c; color: #f0d98c; box-shadow: inset 0 0 0 1px #b8872b; }
+
+/* ----- Achievement message ----- */
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 420px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+    animation: fadeUp 0.35s ease both;
+}
+
+.toast div {
+    flex: 1;
+}
+
+.toast strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.toast span {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+button.small {
+    width: auto;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+}
+
+/* ----- Certificates page ----- */
+
+.page-head h2 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+}
+
+.page-head p {
+    max-width: 72ch;
+    margin: 0 0 20px;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.req-card {
+    margin-bottom: 22px;
+    padding: 6px 18px 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--glass);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+
+.req-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.req-table caption {
+    padding: 14px 0 8px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.req-table th,
+.req-table td {
+    padding: 10px 12px 10px 0;
+    border-top: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.req-table thead th {
+    color: var(--muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cert-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--glass);
+    box-shadow: var(--shadow);
+}
+
+.cert-thumb {
+    position: relative;
+    padding: 14px;
+    background: rgba(var(--primary-rgb), 0.08);
+}
+
+.cert-thumb canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.cert-card[data-state="locked"] canvas {
+    filter: grayscale(0.9) blur(1.5px);
+    opacity: 0.5;
+}
+
+.cert-lock {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #1f2a3a;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background: rgba(240, 243, 248, 0.35);
+}
+
+.cert-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px 18px;
+}
+
+.cert-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cert-top h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.status {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.cert-card[data-state="unlocked"] .status {
+    background: rgba(15, 157, 122, 0.16);
+    color: var(--success);
+}
+
+.cert-tagline {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.cert-details {
+    flex: 1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* ----- Certificate window ----- */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 28px 16px;
+    overflow-y: auto;
+    background: rgba(7, 12, 26, 0.64);
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 1000px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    animation: fadeUp 0.3s ease both;
+}
+
+.modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+#certClose {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: 20px 22px 22px;
+}
+
+.name-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.name-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.name-row .field {
+    flex: 1 1 260px;
+    font-family: var(--heading-font);
+}
+
+.name-form .info {
+    margin: 8px 0 14px;
+}
+
+.name-form .info.error {
+    color: var(--error);
+}
+
+.preview-wrap {
+    margin: 4px 0 12px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(var(--primary-rgb), 0.1);
+}
+
+#certPreview {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modal-actions button {
+    min-width: 170px;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* ----- Printing (A4 landscape, only the certificate) ----- */
+
+#printSheet {
+    display: none;
+}
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    html,
+    body.printing {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    body.printing > *:not(#printSheet) {
+        display: none !important;
+    }
+
+    body.printing #printSheet {
+        display: block;
+        width: 297mm;
+        height: 210mm;
+    }
+
+    body.printing #printSheet img {
+        display: block;
+        width: 297mm;
+        height: 210mm;
+    }
+
+}
+
+/* ----- Small screens ----- */
+
+@media (max-width: 760px) {
+
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal {
+        padding: 12px 8px;
+    }
+
+    .modal-body {
+        padding: 16px 14px 18px;
+    }
+
+    .toast {
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+        max-width: none;
+    }
+
+}

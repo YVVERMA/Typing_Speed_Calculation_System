@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Typing Speed Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="certificates.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated background (the colors change with the page theme) -->
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+
+<!-- Confetti is drawn here when the user reaches a goal -->
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<main>
+
+  <!-- ================= HEADER ================= -->
+  <header class="hero reveal" style="--d:0">
+    <div class="logo" aria-hidden="true">⌨️</div>
+    <div>
+      <h1>Typing <span class="grad">Speed</span> Test</h1>
+      <p class="sub">Type the paragraph below. The timer starts on your first key.</p>
+    </div>
+  </header>
+
+  <!-- Top menu: Typing Test / Typing Games / Sound / Keyboard -->
+  <nav class="bar tabs reveal" style="--d:1" aria-label="Sections">
+    <button type="button" data-view="test" aria-pressed="true">⚡ Typing Test</button>
+    <button type="button" data-view="games" aria-pressed="false">🎮 Typing Games</button>
+    <span class="spacer"></span>
+    <button type="button" id="kbBtn" aria-pressed="true">Keyboard: On</button>
+    <button type="button" id="soundBtn" aria-pressed="true">Sound: On</button>
+  </nav>
+
+  <!-- ================= TYPING TEST ================= -->
+  <div id="testView" class="view">
+    <div class="layout">
+
+      <!-- ===== LEFT SIDE: settings panel (language, level, duration) ===== -->
+      <aside class="side reveal" style="--d:2" aria-label="Test settings">
+        <h2 class="side-title">⚙️ Settings</h2>
+
+        <div class="group">
+          <span class="lbl">Language</span>
+          <div class="chips two">
+            <button type="button" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+          </div>
+        </div>
+
+        <!-- Level buttons are created by script.js for the selected language -->
+        <div class="group" id="levelBar">
+          <span class="lbl">Level</span>
+        </div>
+
+        <div class="group">
+          <span class="lbl">Duration</span>
+          <div class="chips three">
+            <button type="button" data-d="30" aria-pressed="false">30s</button>
+            <button type="button" data-d="60" aria-pressed="true">60s</button>
+            <button type="button" data-d="120" aria-pressed="false">2 min</button>
+            <button type="button" data-d="300" aria-pressed="false">5 min</button>
+            <button type="button" data-d="600" aria-pressed="false">10 min</button>
+          </div>
+        </div>
+
+        <button type="button" id="restart" class="primary wide">↻ New test</button>
+
+        <p id="info" class="info"></p>
+      </aside>
+
+      <!-- ===== RIGHT SIDE: stats, typing area, keyboards, result ===== -->
+      <section class="content">
+
+        <div class="stats reveal" style="--d:3" aria-live="off">
+          <div class="stat"><b id="sTime">1:00</b><span>⏱️ Time left</span></div>
+          <div class="stat"><b id="sWpm">0</b><span>⚡ Words per minute</span></div>
+          <div class="stat"><b id="sAcc">100%</b><span>🎯 Accuracy</span></div>
+          <div class="stat"><b id="sMis">0</b><span>✖️ Mistakes</span></div>
+        </div>
+
+        <!-- Time left bar -->
+        <div class="timebar reveal" style="--d:3" aria-hidden="true"><span id="timeFill"></span></div>
+
+        <div id="box" class="reveal" style="--d:4" tabindex="0" role="group" aria-label="Typing area">
+          <p id="text" class="idle"></p>
+          <input id="hidden" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type here">
+          <span id="hint">Click here and start typing</span>
+        </div>
+
+        <!-- English keyboard (shows the next key to press) -->
+        <div id="englishPanel">
+          <div id="keyboardEnglish" class="keyboard" aria-label="English keyboard"></div>
+        </div>
+
+        <!-- Hindi keyboard help (visible only in Hindi mode) -->
+        <div id="hindiPanel" hidden>
+          <div class="bar">
+            <span class="lbl">Keyboard</span>
+            <button type="button" data-layout="kruti" aria-pressed="true">Kruti Dev 010</button>
+            <button type="button" data-layout="inscript" aria-pressed="false">Inscript</button>
+            <button type="button" data-layout="own" aria-pressed="false">My own Hindi keyboard</button>
+          </div>
+          <p id="layoutNote" class="info"></p>
+          <div id="keyboardKruti" class="keyboard" aria-label="Kruti Dev keyboard"></div>
+          <div id="keyboardInscript" class="keyboard" aria-label="Hindi Inscript keyboard" hidden></div>
+        </div>
+
+        <section id="result" aria-live="polite">
+          <h2>🏁 Time is up</h2>
+          <p id="rMsg"></p>
+          <div class="big"><span id="rWpm">0</span> <small>WPM</small></div>
+          <div class="grid">
+            <div><b id="rAcc">0%</b><span>Accuracy</span></div>
+            <div><b id="rMis">0</b><span>Mistakes</span></div>
+            <div><b id="rChars">0</b><span>Correct characters</span></div>
+            <div><b id="rRaw">0</b><span>Raw WPM (all keys)</span></div>
+          </div>
+          <button type="button" id="again" class="primary">↻ Try again</button>
+          <button type="button" id="nextLevel" hidden>🚀 Go to next level</button>
+        </section>
+
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= TYPING GAMES ================= -->
+  <div id="gamesView" class="view" hidden>
+    <div class="bar">
+      <span class="lbl">Game</span>
+      <button type="button" data-game="fall" aria-pressed="true">☄️ Falling Words</button>
+      <button type="button" data-game="scramble" aria-pressed="false">🔤 Word Scramble</button>
+    </div>
+
+    <!-- Game 1: Falling Words -->
+    <section id="gameFall">
+      <div class="stats">
+        <div class="stat"><b id="fScore">0</b><span>⭐ Score</span></div>
+        <div class="stat"><b id="fLives">3</b><span>❤️ Lives</span></div>
+        <div class="stat"><b id="fLevel">1</b><span>🚀 Speed level</span></div>
+        <div class="stat"><b id="fBest">0</b><span>🏆 Best score</span></div>
+      </div>
+      <div id="arena">
+        <div class="overlay"><b>☄️ Falling Words</b><span>Type each word before it touches the bottom.</span></div>
+      </div>
+      <div class="bar gamebar">
+        <input id="fallInput" class="field" type="text" placeholder="Type the falling word here" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled>
+        <button type="button" id="fallStart" class="primary">▶ Start game</button>
+      </div>
+    </section>
+
+    <!-- Game 2: Word Scramble -->
+    <section id="gameScramble" hidden>
+      <div class="stats">
+        <div class="stat"><b id="scScore">0</b><span>⭐ Score</span></div>
+        <div class="stat"><b id="scTime">60</b><span>⏱️ Seconds left</span></div>
+        <div class="stat"><b id="scStreak">0</b><span>🔥 Streak</span></div>
+        <div class="stat"><b id="scBest">0</b><span>🏆 Best score</span></div>
+      </div>
+      <div id="scrambleBox">
+        <div id="scrambled">Press Start game</div>
+        <p id="scMsg" class="info">Arrange the letters and type the correct word.</p>
+      </div>
+      <div class="bar gamebar">
+        <input id="scInput" class="field" type="text" placeholder="Type the correct word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" disabled>
+        <button type="button" id="scSkip" disabled>Skip ⏭</button>
+        <button type="button" id="scStart" class="primary">▶ Start game</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="krutidev.js"></script>
+<script src="hindi.js"></script>
+<script src="script.js"></script>
+<script src="certificate-art.js"></script>
+<script src="certificate-fonts.js"></script><script src="certificates.js"></script>
+</body>
+</html>
